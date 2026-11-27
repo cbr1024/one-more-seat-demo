@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#263f47"><meta name="description" content="한 사람의 구조가 다음 구조의 가능성이 됩니다. 작은 비행선에서 펼쳐지는 촉각적인 구조 전략 게임.">
+  <title>ONE MORE SEAT · 한 자리만 더</title>
+  <link rel="stylesheet" href="./style.css?v=9a9f0d3">
+</head>
+<body>
+  <main id="game" aria-label="한 자리만 더 구조 게임">
+    <canvas id="scene" aria-label="왼쪽 섬의 사람을 선택한 뒤 오른쪽 비행선의 빈 좌석을 선택하세요." tabindex="0"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <button id="brand" class="brand" aria-label="항로 지도 열기"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 22C4 12 12 6 20 6s16 6 12 16H8Z M8 16h24 M20 6v16 M13 22l3 9h8l3-9 M16 31h8"/></svg></span><span>ONE MORE SEAT<small>한 자리만 더</small></span></button>
+      <div class="journey-label"><span class="tiny-dot"></span>SKY RESCUE SERVICE<span class="edition">THE RETURN VOYAGE</span></div>
+      <nav class="utility" aria-label="게임 설정">
+        <button id="harbor-button" class="icon-button" aria-label="모닝스타 항구" title="항구 · 선체 성장과 구조 기록">⚓</button>
+        <button id="map-button" class="icon-button" aria-label="항로 지도" title="항로 지도">⌖</button>
+        <button id="sound-button" class="icon-button" aria-label="소리 끄기" title="소리"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z M15 8c3 2 3 6 0 8 M18 5c5 4 5 10 0 14"/></svg></button>
+        <button id="settings-button" class="icon-button" aria-label="접근성 및 설정" title="접근성 및 설정"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16 M8 4v6 M16 14v6"/></svg></button>
+        <button id="pause-button" class="icon-button" aria-label="일시정지" title="일시정지 · Space">Ⅱ</button>
+      </nav>
+    </header>
+    <section class="stage-heading" aria-label="현재 구조 작전">
+      <div id="chapter-label" class="eyebrow">CHAPTER 01 · 구름의 항구</div>
+      <h1 id="stage-title">작은 용기</h1>
+      <p id="stage-subtitle">오늘도, 한 사람 더.</p>
+      <button id="help-button" class="quiet-button"><span>?</span> 작전 안내</button>
+      <div id="route-badge" class="route-badge"></div>
+    </section>
+    <div class="flight-hud">
+      <div class="timer-pill" id="timer-pill"><span class="clock-icon" aria-hidden="true"></span><div><small>구조 가능 시간</small><strong id="timer">01:30</strong></div><span id="pause-tag" hidden>정지</span></div>
+      <div class="rescue-pill"><span class="person-icon" aria-hidden="true"></span><div><small>탑승 완료</small><strong><span id="rescued-count">0</span><span class="denominator" id="total-count"> / 3</span></strong></div></div>
+    </div>
+    <div id="world-hint" class="world-hint"><span class="hint-spark">✦</span><span id="hint-text">사람을 선택하고, 빈 좌석을 눌러 태워 주세요.</span></div>
+    <div id="preview-label" class="preview-label" hidden></div>
+    <div class="field-tools" aria-label="현장 구조 도구">
+      <button id="aid-button" class="tool-button" title="현장 장비 · E"><span>✧</span> 현장 장비 <b id="aid-count">1</b></button>
+      <button id="undo-button" class="tool-button" title="직전 배치 되돌리기 · Z" disabled><span>↶</span> 되돌리기</button>
+    </div>
+    <div id="input-cue" class="input-cue" hidden></div>
+    <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+    <aside id="passenger-card" class="passenger-card" hidden aria-label="선택한 사람">
+      <div id="passenger-avatar" class="passenger-avatar"></div><div class="passenger-copy"><div class="passenger-name-row"><strong id="passenger-name"></strong><span id="passenger-role"></span></div><p id="passenger-detail"></p><span id="passenger-weight"></span></div><button id="deselect-button" class="card-close" aria-label="선택 해제">×</button>
+    </aside>
+    <div class="scene-caption island-caption"><span class="pin-dot"></span><span id="island-label">작은 등대섬</span><small>RESCUE POINT</small></div>
+    <div class="scene-caption ship-caption"><span class="pin-dot mint"></span>구조선 모닝스타<small>THE MORNINGSTAR</small></div>
+    <footer class="control-dock">
+      <section class="load-control"><div class="metric-label"><span>비행 무게</span><strong><span id="weight-value">0</span><span class="metric-limit" id="weight-limit"> / 6</span></strong></div><div class="load-track"><div id="load-fill"></div><span class="safe-limit"></span></div><small id="weight-caption">가볍게, 더 멀리</small></section>
+      <span class="dock-divider"></span>
+      <section class="balance-control"><div class="metric-label"><span>무게 중심</span><strong id="balance-label">안정적</strong></div><div class="balance-track"><span class="balance-safe"></span><span class="balance-center"></span><span id="balance-needle"></span></div><small>왼쪽 <span>좌석을 바꾸면 균형도 달라져요</span> 오른쪽</small></section>
+      <span class="dock-divider secondary-divider"></span>
+      <section class="departure-control"><div class="departure-copy"><strong id="launch-status">첫 번째 승객을 기다려요</strong><small id="launch-detail">마지막 한 사람까지, 함께.</small></div><button id="launch-button" class="launch-button" aria-disabled="true"><span>출항하기</span><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7 M12 8v12"/></svg></button></section>
+    </footer>
+    <div class="bottom-notes"><span id="controls-note"><kbd>SPACE</kbd> 잠깐 멈추기 <i>·</i> 방향키 + ENTER <i>·</i> Z 되돌리기</span><span id="stage-counter">01 / 12</span></div>
+    <button id="save-warning" class="save-warning" hidden>자동 저장 불가 · 설정에서 기록 내보내기</button>
+    <div id="pause-overlay" class="pause-overlay" hidden><span>Ⅱ</span><strong>잠깐, 숨 고르기</strong><p>배치와 시간을 그대로 멈췄어요.</p><button id="resume-button" class="secondary-button">계속 구조하기 · SPACE</button></div>
+    <div id="a11y-controls" class="sr-only" aria-label="키보드 승객 및 좌석 조작"></div>
+    <div id="modal-layer" class="modal-layer" hidden></div>
+    <div id="transition" class="transition" aria-hidden="true"></div>
+    <div id="live-status" class="sr-only" aria-live="polite"></div>
+  </main>
+  <script type="module" src="./game.js?v=9a9f0d3"></script>
+</body>
+</html>
