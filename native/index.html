@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c38">
+  <title>ONE MORE SEAT — 한 자리만 더</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #102c38; }
+    body { touch-action: none; }
+    #canvas { display: block; width: 100%; height: 100%; outline: none; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center; overflow: auto; color: #f4ead3; background: radial-gradient(ellipse at 50% 44%, #2b5660 0, #163b49 44%, #102c38 80%); transition: opacity .28s ease; }
+    #loading.is-ready { opacity: 0; pointer-events: none; }
+    .landscape { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .74; }
+    .harbor { position: relative; width: min(88vw, 520px); padding: 36px 0; text-align: center; }
+    .eyebrow { margin: 0 0 22px; color: #c6b78f; font-size: 11px; letter-spacing: .28em; }
+    .ship { display: block; width: 132px; height: 132px; margin: auto auto 22px; filter: drop-shadow(0 15px 18px #061d2770); animation: drift 4.5s ease-in-out infinite; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(29px, 7vw, 46px); font-weight: 400; letter-spacing: .075em; text-shadow: 0 2px 12px #0b263770; }
+    .korean-title { margin: 13px 0 0; font-size: 16px; letter-spacing: .24em; color: #e5c88e; }
+    .divider { width: 48px; height: 1px; margin: 28px auto; background: #c6a76f; box-shadow: 0 0 14px #ebc67b40; }
+    .promise { margin: 0 0 29px; font-size: 14px; line-height: 1.8; color: #c6d5cb; word-break: keep-all; }
+    .progress-wrap { max-width: 330px; margin: auto; }
+    .status-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 31px; font-size: 12px; color: #f0ddb7; text-align: left; }
+    #amount { color: #b4cbc1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    progress { display: block; appearance: none; width: 100%; height: 5px; border: 0; overflow: hidden; border-radius: 3px; background: #0a2430; box-shadow: 0 1px #63817c38; accent-color: #e0ba75; }
+    progress::-webkit-progress-bar { background: #0a2430; }
+    progress::-webkit-progress-value { background: linear-gradient(90deg, #aa8954, #f3d497); border-radius: 3px; }
+    progress::-moz-progress-bar { background: #e0ba75; border-radius: 3px; }
+    progress[hidden] { display: none; }
+    .hint { min-height: 2.8em; margin: 17px 0 0; color: #a8c1bb; font-size: 11px; line-height: 1.7; word-break: keep-all; }
+    #retry { margin-top: 19px; padding: 12px 25px; border: 1px solid #f1d59b; border-radius: 5px; font: inherit; font-size: 13px; color: #172e35; background: #e6bd78; box-shadow: 0 3px #946f3c; cursor: pointer; transition: background .12s, transform .12s; }
+    #retry:hover { background: #f5d9a0; transform: translateY(-1px); }
+    #retry:active { transform: translateY(2px); box-shadow: 0 1px #946f3c; }
+    #retry:focus-visible { outline: 2px solid #fff6d8; outline-offset: 5px; }
+    #retry[hidden] { display: none; }
+    .harbor.error .promise { color: #efd1bc; }
+    noscript { position: fixed; inset: auto 20px 24px; z-index: 5; padding: 16px; color: #fff3db; background: #173b45; text-align: center; }
+    @keyframes drift { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+    @media (prefers-reduced-motion: reduce) { .ship { animation: none; } #loading, #retry { transition: none; } }
+    @media (max-height: 620px) { .harbor { padding: 18px 0; } .eyebrow { margin-bottom: 8px; } .ship { width: 88px; height: 88px; margin-bottom: 8px; } .divider { margin: 17px auto; } .promise { margin-bottom: 18px; } }
+  </style>
+  <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<meta name="description" content="ONE MORE SEAT · Morningstar Voyage · PC game playtest">
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="한 자리만 더 게임 화면">이 브라우저에서는 항해 화면을 표시할 수 없습니다.</canvas>
+  <main id="loading" aria-label="한 자리만 더 불러오기">
+    <svg class="landscape" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="#c4bb91" opacity=".26"><path d="M182 161h3v3h-3zM1240 142h3v3h-3zM1126 240h2v2h-2zM360 98h2v2h-2zM916 103h3v3h-3zM274 284h2v2h-2z"/></g>
+      <g fill="#5c8586" opacity=".19"><path d="M0 336h92v-8h94v8h67v6H0zM1037 280h83v-8h84v8h138v7h-305zM822 172h91v-6h61v6h53v5H822z"/></g>
+      <path d="M0 627h84v-21h62v-55h31v-22h19v22h31v84h97v-16h70v44h85v237H0z" fill="#28505a"/>
+      <path d="M1440 600h-91v-24h-36v-57h-33v-25h-16v25h-32v64h-75v47h-110v-17h-65v53h-66v234h524z" fill="#244b56"/>
+      <path d="M0 705h166v18h78v47h46v54h35v76H0zM1440 694h-185v29h-49v48h-67v53h-41v76h342z" fill="#0d2a37"/>
+      <path d="M85 607h58v3H85zM1185 584h45v3h-45zM250 720h93v4h-93zM1003 696h90v4h-90z" fill="#b7c3a4" opacity=".3"/>
+    </svg>
+    <section class="harbor" id="harbor">
+      <p class="eyebrow">MORNINGSTAR VOYAGE</p>
+      <svg class="ship" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="모닝스타 비행선">
+        <path d="M7 27V20H10V16H16V13H25V11H40V13H48V16H53V20H56V29H52V33H43V35H20V33H12V30H7" fill="#102c38"/>
+        <path d="M8 24V20H12V16H19V14H42V16H49V19H53V27H49V30H42V32H20V30H13V27H8" fill="#aac6b0"/>
+        <path d="M19 14H23V31H19ZM39 14H43V31H39ZM30 13H33V32H30" fill="#ccad78"/>
+        <path d="M11 19H51V21H11ZM12 26H50V28H12" fill="#d0d4b5"/>
+        <path d="M53 22L60 17V32L53 27" fill="#bd7958"/>
+        <path d="M28 19H34V21H31V25H36V28H30V26H27V22H28" fill="#193e49"/>
+        <path d="M16 32V41H17V33ZM46 32V41H47V33" fill="#d5b27c"/>
+        <path d="M13 40H51V43H49V50H46V53H21V51H17V47H13" fill="#285762"/>
+        <path d="M16 40H50V42H16ZM20 50H46V52H20" fill="#d5a969"/>
+        <path d="M20 43H26V48H20ZM29 43H35V48H29ZM38 43H44V48H38" fill="#e8c77f"/>
+        <path d="M22 43V48M31 43V48M40 43V48" stroke="#bd7958"/>
+        <path d="M9 47H13V49H9ZM51 46H55V48H51" fill="#b4cdb9"/>
+      </svg>
+      <h1>ONE MORE SEAT</h1>
+      <p class="korean-title">한 자리만 더</p>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="promise">불빛이 남아 있는 곳으로.<br>한 사람을 더 태울 수 있는 항해를 시작합니다.</p>
+      <div class="progress-wrap">
+        <div class="status-line"><span id="status-text" role="status" aria-live="polite">항해에 필요한 것들을 싣는 중…</span><span id="amount" aria-hidden="true"></span></div>
+        <progress id="progress" aria-label="항해 준비" max="100"></progress>
+        <p class="hint" id="hint">처음 열 때는 조금 더 걸릴 수 있습니다.<br>준비가 끝나면 시작 화면이 열립니다.</p>
+      </div>
+      <button id="retry" type="button" hidden>다시 열기</button>
+    </section>
+  </main>
+  <noscript>항해를 시작하려면 브라우저에서 JavaScript를 허용해 주세요.</noscript>
+  <script src="index.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const loading = document.getElementById('loading');
+    const status = document.getElementById('status-text');
+    const progress = document.getElementById('progress');
+    const amount = document.getElementById('amount');
+    const hint = document.getElementById('hint');
+    const retry = document.getElementById('retry');
+    retry.addEventListener('click', () => window.location.reload());
+    let failed = false;
+    function fail(error, unsupported = false) {
+      if (failed) return;
+      failed = true;
+      console.error(error);
+      document.getElementById('harbor').classList.add('error');
+      status.textContent = unsupported ? '이 브라우저에서는 항해를 시작할 수 없습니다.' : '항해 준비를 마치지 못했습니다.';
+      progress.hidden = true;
+      amount.textContent = '';
+      hint.textContent = unsupported ? '최신 Chrome 또는 Firefox에서 다시 열어 주세요.' : '인터넷 연결을 확인한 뒤 다시 열어 주세요. 계속되면 잠시 후 다시 시도해 주세요.';
+      retry.hidden = false;
+    }
+    try {
+      if (typeof Engine === 'undefined') throw new Error('Game loader unavailable');
+      // The project deliberately uses the single-thread Web export preset.
+      const missing = Engine.getMissingFeatures({ threads: false });
+      if (missing.length) { fail(new Error(missing.join(', ')), true); return; }
+      const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6689060,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+      engine.startGame({
+        canvas: document.getElementById('canvas'),
+        onProgress(current, total) {
+          if (failed) return;
+          if (total > 0 && current >= 0) {
+            const percent = Math.min(100, Math.floor(current / total * 100));
+            progress.value = percent;
+            amount.textContent = percent === 100 ? '준비 중' : `${percent}%`;
+            const message = percent === 100 ? '모닝스타의 불을 켜는 중…' : '항해에 필요한 것들을 싣는 중…';
+            if (status.textContent !== message) status.textContent = message;
+          } else {
+            progress.removeAttribute('value');
+            amount.textContent = '';
+          }
+        }
+      }).then(() => {
+        loading.setAttribute('aria-hidden', 'true');
+        loading.classList.add('is-ready');
+        document.getElementById('canvas').focus();
+        window.setTimeout(() => loading.remove(), 300);
+      }).catch(error => fail(error));
+    } catch (error) { fail(error); }
+  })();
+  </script>
+</body>
+</html>
+
