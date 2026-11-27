@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#263f47"><meta name="description" content="한 사람의 구조가 다음 구조의 가능성이 됩니다. 작은 비행선에서 펼쳐지는 촉각적인 구조 전략 게임.">
   <title>ONE MORE SEAT · 한 자리만 더</title>
-  <link rel="stylesheet" href="./style.css?v=9a9f0d3">
+  <link rel="stylesheet" href="./style.css?v=35d8255">
 </head>
 <body>
   <main id="game" aria-label="한 자리만 더 구조 게임">
@@ -41,16 +41,22 @@
     <div id="input-cue" class="input-cue" hidden></div>
     <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
     <aside id="passenger-card" class="passenger-card" hidden aria-label="선택한 사람">
-      <div id="passenger-avatar" class="passenger-avatar"></div><div class="passenger-copy"><div class="passenger-name-row"><strong id="passenger-name"></strong><span id="passenger-role"></span></div><p id="passenger-detail"></p><span id="passenger-weight"></span></div><button id="deselect-button" class="card-close" aria-label="선택 해제">×</button>
+      <div id="passenger-avatar" class="passenger-avatar"></div><div class="passenger-copy"><div class="passenger-name-row"><strong id="passenger-name"></strong><span id="passenger-role"></span></div><p id="passenger-detail"></p><span id="passenger-weight"></span><span id="compact-ability" class="compact-ability"></span></div><button id="deselect-button" class="card-close" aria-label="선택 해제">×</button>
     </aside>
     <div class="scene-caption island-caption"><span class="pin-dot"></span><span id="island-label">작은 등대섬</span><small>RESCUE POINT</small></div>
     <div class="scene-caption ship-caption"><span class="pin-dot mint"></span>구조선 모닝스타<small>THE MORNINGSTAR</small></div>
+    <section id="touch-tray" class="touch-tray" aria-label="터치 구조 조작">
+      <div class="touch-section-title"><span>구조할 사람</span><small id="touch-status">사람을 먼저 선택하세요</small></div>
+      <div id="touch-people" class="touch-buttons"></div>
+      <div class="touch-section-title"><span>비행선 좌석</span><small>빈자리 선택 · 탑승 후 자리 교환</small></div>
+      <div id="touch-seats" class="touch-buttons"></div>
+    </section>
     <footer class="control-dock">
       <section class="load-control"><div class="metric-label"><span>비행 무게</span><strong><span id="weight-value">0</span><span class="metric-limit" id="weight-limit"> / 6</span></strong></div><div class="load-track"><div id="load-fill"></div><span class="safe-limit"></span></div><small id="weight-caption">가볍게, 더 멀리</small></section>
       <span class="dock-divider"></span>
       <section class="balance-control"><div class="metric-label"><span>무게 중심</span><strong id="balance-label">안정적</strong></div><div class="balance-track"><span class="balance-safe"></span><span class="balance-center"></span><span id="balance-needle"></span></div><small>왼쪽 <span>좌석을 바꾸면 균형도 달라져요</span> 오른쪽</small></section>
       <span class="dock-divider secondary-divider"></span>
-      <section class="departure-control"><div class="departure-copy"><strong id="launch-status">첫 번째 승객을 기다려요</strong><small id="launch-detail">마지막 한 사람까지, 함께.</small></div><button id="launch-button" class="launch-button" aria-disabled="true"><span>출항하기</span><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7 M12 8v12"/></svg></button></section>
+      <section class="departure-control"><div class="departure-copy"><strong id="launch-status">첫 번째 승객을 기다려요</strong><small id="launch-detail">마지막 한 사람까지, 함께.</small></div><button id="launch-button" class="launch-button" aria-disabled="true"><span class="launch-label">출항하기<small id="compact-launch-status" class="compact-launch-status"></small></span><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7 M12 8v12"/></svg></button></section>
     </footer>
     <div class="bottom-notes"><span id="controls-note"><kbd>SPACE</kbd> 잠깐 멈추기 <i>·</i> 방향키 + ENTER <i>·</i> Z 되돌리기</span><span id="stage-counter">01 / 12</span></div>
     <button id="save-warning" class="save-warning" hidden>자동 저장 불가 · 설정에서 기록 내보내기</button>
@@ -60,6 +66,6 @@
     <div id="transition" class="transition" aria-hidden="true"></div>
     <div id="live-status" class="sr-only" aria-live="polite"></div>
   </main>
-  <script type="module" src="./game.js?v=9a9f0d3"></script>
+  <script type="module" src="./game.js?v=35d8255"></script>
 </body>
 </html>
