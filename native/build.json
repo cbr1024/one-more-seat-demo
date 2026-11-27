@@ -1,11 +1,15 @@
 {
   "game": "ONE MORE SEAT",
   "version": "0.3.0-dev",
-  "source_commit": "e333d76089aceaf7007511c275977032075fefbe",
+  "source_commit": "f0a0dc8d7c12a6ca360c61cdb10a2d7ed722d71c",
   "source_dirty": false,
-  "source_sha256": "d11087b7dcd951232c5f287e6f21f953783d0238a13e2ff7b94bada645ba59c8",
+  "source_sha256": "84d76670ba860dd4a356d503f6c654d62172f4a6f27135657f8a93f0690da847",
   "engine": "4.7.2.stable.official.ed1daf0bf",
-  "built_at_utc": "2026-11-27T17:44:12.175744+00:00",
+  "built_at_utc": "2026-11-27T18:05:01.557451+00:00",
+  "build_host": {
+    "platform": "linux",
+    "architecture": "x86_64"
+  },
   "kind": "same-project-desktop-playtest",
   "steam_released": false,
   "tests": [
@@ -30,7 +34,7 @@
     },
     "index.html": {
       "bytes": 10164,
-      "sha256": "94dfb99a06b57c4ca8cefff5ed0c0d9d07540c526a3d43dbbcc2c18fd768389b"
+      "sha256": "d6a339c899d8ea018921c0925472f01480bc0eaffcb99c917cc1a513313ead6f"
     },
     "index.icon.png": {
       "bytes": 5969,
@@ -41,8 +45,8 @@
       "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
     },
     "index.pck": {
-      "bytes": 6689060,
-      "sha256": "7fac1921a446270b0018041b4d60af7b022a1bcb485d2d74ea7f2a8af5d45a7e"
+      "bytes": 6689380,
+      "sha256": "c30e49bd59f6753f4779745dd55ca27054862dcc90b53616ed8a924a17435a9a"
     },
     "index.png": {
       "bytes": 21443,
