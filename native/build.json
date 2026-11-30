@@ -1,13 +1,14 @@
 {
   "game": "ONE MORE SEAT",
   "version": "0.3.2-dev",
-  "source_commit": "1a373f023a5f12e15be5e3e2c754df72d235c1b1",
+  "source_commit": "9d0295d4534edbcc5fda5aefe963a112e2a9ff35",
   "source_dirty": true,
-  "source_sha256": "2529c5d77c236e51b9e7b645956cfdf995674a6438ae97285c3511548946063c",
+  "source_sha256": "11d13eedabf64dfe86092d658a689b19288a72193e5a74cd7da919061dac737b",
   "engine": "4.7.2.stable.official.ed1daf0bf",
-  "built_at_utc": "2026-11-30T08:12:20.095169+00:00",
+  "built_at_utc": "2026-11-30T13:14:21.233569+00:00",
   "kind": "same-project-desktop-playtest",
   "steam_released": false,
+  "commercial_release_verified": false,
   "tests": [
     "test_sim.gd",
     "test_challenge.gd",
@@ -17,8 +18,10 @@
     "test_world.gd",
     "test_feedback.gd",
     "test_meta.gd",
-    "test_ui.gd"
+    "test_ui.gd",
+    "test_runtime.gd"
   ],
+  "build_runner_fault_checks_passed": true,
   "files": {
     "index.apple-touch-icon.png": {
       "bytes": 6133,
@@ -34,7 +37,7 @@
     },
     "index.html": {
       "bytes": 10164,
-      "sha256": "aabf1cadc1e5a1ffa4e3359b7a7b9c24102c1f3082f2504c76110c2e4add1c8a"
+      "sha256": "53b06018652575662649ebdc7fb13c965a76c9d5c786fb83217f21055db1c450"
     },
     "index.icon.png": {
       "bytes": 5969,
@@ -45,8 +48,8 @@
       "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
     },
     "index.pck": {
-      "bytes": 6757696,
-      "sha256": "6352a2816687187053e2d2bc46616039f0fddc13f3ccbb58b93105605aa1001a"
+      "bytes": 6761184,
+      "sha256": "6ce2d845592619dc3736322e9559f1f3cdce8825fdcbd350d5e6518af446d51a"
     },
     "index.png": {
       "bytes": 21443,

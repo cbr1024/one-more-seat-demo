@@ -113,7 +113,7 @@
       // The project deliberately uses the single-thread Web export preset.
       const missing = Engine.getMissingFeatures({ threads: false });
       if (missing.length) { fail(new Error(missing.join(', ')), true); return; }
-      const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6757696,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+      const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6761184,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
       engine.startGame({
         canvas: document.getElementById('canvas'),
         onProgress(current, total) {
