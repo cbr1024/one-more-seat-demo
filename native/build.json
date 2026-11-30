@@ -1,11 +1,11 @@
 {
   "game": "ONE MORE SEAT",
   "version": "0.3.2-dev",
-  "source_commit": "c3ee13763783c515646a67b424c28ca6a9e246a6",
+  "source_commit": "1a373f023a5f12e15be5e3e2c754df72d235c1b1",
   "source_dirty": true,
-  "source_sha256": "2742150a6418d895e55fdfda50b1cff94625b14d985740a2fefcb40fed412fe4",
+  "source_sha256": "2529c5d77c236e51b9e7b645956cfdf995674a6438ae97285c3511548946063c",
   "engine": "4.7.2.stable.official.ed1daf0bf",
-  "built_at_utc": "2026-11-30T07:52:32.340068+00:00",
+  "built_at_utc": "2026-11-30T08:12:20.095169+00:00",
   "kind": "same-project-desktop-playtest",
   "steam_released": false,
   "tests": [
@@ -34,7 +34,7 @@
     },
     "index.html": {
       "bytes": 10164,
-      "sha256": "5589cf187e1c6c82e133c22aa12c7807ee056ddc00dcc82c2ac1d105eb3e85a5"
+      "sha256": "aabf1cadc1e5a1ffa4e3359b7a7b9c24102c1f3082f2504c76110c2e4add1c8a"
     },
     "index.icon.png": {
       "bytes": 5969,
@@ -45,8 +45,8 @@
       "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
     },
     "index.pck": {
-      "bytes": 6741540,
-      "sha256": "d71833bfa54beb879ee351dd1bd379a2ec82f66917bcb6b8083992228de64d82"
+      "bytes": 6757696,
+      "sha256": "6352a2816687187053e2d2bc46616039f0fddc13f3ccbb58b93105605aa1001a"
     },
     "index.png": {
       "bytes": 21443,
@@ -67,6 +67,10 @@
     "licenses/GODOT-THIRD-PARTY.txt": {
       "bytes": 93464,
       "sha256": "0efdf955a50e257afd6b78cf510409cdf477c056f9bf95642158dc5b37650dd8"
+    },
+    "licenses/SYMBOL-FONT-LICENSE.txt": {
+      "bytes": 4965,
+      "sha256": "b4ac6c0f4d8caedb456d6d6e9890a145fc14f97564f3b6bfcb535aa5eb02d6c7"
     }
   }
 }
