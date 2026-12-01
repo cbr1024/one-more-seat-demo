@@ -1,11 +1,11 @@
 {
   "game": "ONE MORE SEAT",
-  "version": "0.3.2-dev",
-  "source_commit": "9d0295d4534edbcc5fda5aefe963a112e2a9ff35",
+  "version": "0.4.0-dev",
+  "source_commit": "75878d55802eb61cbe61295b2b7bf495246f1569",
   "source_dirty": true,
-  "source_sha256": "11d13eedabf64dfe86092d658a689b19288a72193e5a74cd7da919061dac737b",
+  "source_sha256": "081038b1f45e7616a722611ce4106cbd69f640f7c7ecb0d569b03d738188d39e",
   "engine": "4.7.2.stable.official.ed1daf0bf",
-  "built_at_utc": "2026-11-30T13:14:21.233569+00:00",
+  "built_at_utc": "2026-11-30T16:46:45.672301+00:00",
   "kind": "same-project-desktop-playtest",
   "steam_released": false,
   "commercial_release_verified": false,
@@ -19,9 +19,37 @@
     "test_feedback.gd",
     "test_meta.gd",
     "test_ui.gd",
-    "test_runtime.gd"
+    "test_runtime.gd",
+    "test_settlements.gd",
+    "test_synergies.gd",
+    "test_equipment.gd",
+    "test_voyage.gd",
+    "test_charters.gd",
+    "test_endings.gd",
+    "test_localization.gd"
   ],
+  "required_tests_passed": true,
   "build_runner_fault_checks_passed": true,
+  "build_manifest_sha256": "0d66fbdb4624d9decf6301447bc1733b10f8c0e545e3cb4b24ddd9c0910bc866",
+  "build_host": {
+    "platform": "darwin",
+    "architecture": "arm64"
+  },
+  "source_provenance": {
+    "source_equivalent_to_revision": "aff81bcc3b8e2de5bd98b73874da63eaa02fd46d",
+    "source_fingerprint_equal": true,
+    "export_byte_identical_to_cloud": false,
+    "tracked_files_modified": false,
+    "preserved_untracked_document": true
+  },
+  "native_macos_startup_verified": true,
+  "gui_verification": {
+    "passed": true,
+    "checks": 151,
+    "renderer": "macOS native OpenGL",
+    "physical_hardware_verified": true,
+    "receipt_sha256": "e46b603587661d6901eec6686913eeabc5b2dcf69baa16f6204b5d28a42826ae"
+  },
   "files": {
     "index.apple-touch-icon.png": {
       "bytes": 6133,
@@ -36,8 +64,8 @@
       "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
     },
     "index.html": {
-      "bytes": 10164,
-      "sha256": "53b06018652575662649ebdc7fb13c965a76c9d5c786fb83217f21055db1c450"
+      "bytes": 10165,
+      "sha256": "0e39b05e7fb7b62a6d2532b6c9e7934ec601d7e920b02424987730c247deb609"
     },
     "index.icon.png": {
       "bytes": 5969,
@@ -48,8 +76,8 @@
       "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
     },
     "index.pck": {
-      "bytes": 6761184,
-      "sha256": "6ce2d845592619dc3736322e9559f1f3cdce8825fdcbd350d5e6518af446d51a"
+      "bytes": 20634840,
+      "sha256": "f79cda1ff95a3247a4a3bc651e4ae786dbd06b0f2f7f3b955bc6bbba21fe7c9c"
     },
     "index.png": {
       "bytes": 21443,
